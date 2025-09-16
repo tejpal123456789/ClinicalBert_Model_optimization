@@ -1,0 +1,19 @@
+ClinicalBERT Simple Benchmark Results
+==================================================
+
+Test 1:
+  Batch Size: 1
+  Sequence Length: 128
+  Inference Time: 0.301s
+  Device: cpu
+  Vocabulary Size: 28996
+  Model Parameters: 108,311,810
+------------------------------
+Test 2:
+  Batch Size: 2
+  Sequence Length: 128
+  Inference Time: 0.069s
+  Device: cpu
+  Vocabulary Size: 28996
+  Model Parameters: 108,311,810
+------------------------------

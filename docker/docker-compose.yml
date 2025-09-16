@@ -1,0 +1,78 @@
+# docker-compose.yml (Updated for ClinicalBERT)
+version: '3.8'
+
+services:
+  clinicalbert-benchmark:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: clinicalbert-mlops-benchmark
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+      - NVIDIA_VISIBLE_DEVICES=all
+      - TRANSFORMERS_CACHE=/app/cache/transformers
+      - HF_HOME=/app/cache/huggingface
+    volumes:
+      - ./results:/app/results
+      - ./logs:/app/logs
+      - ./models:/app/models
+      - ./profiles:/app/profiles
+      - ./cache:/app/cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: >
+      bash -c "
+        echo 'Starting ClinicalBERT MLOps Benchmark Suite...' &&
+        echo 'GPU Available:' $(python3 -c 'import torch; print(torch.cuda.is_available())') &&
+        echo 'GPU Device:' $(python3 -c 'import torch; print(torch.cuda.get_device_name() if torch.cuda.is_available() else \"N/A\")') &&
+        echo 'Transformers Version:' $(python3 -c 'import transformers; print(transformers.__version__)') &&
+        python3 -m src.utils.clinicalbert_benchmark_runner --output-dir /app/results &&
+        echo 'Benchmark completed successfully!'
+      "
+    networks:
+      - mlops-net
+
+  tensorboard:
+    image: tensorflow/tensorflow:latest-gpu
+    container_name: clinicalbert-tensorboard
+    ports:
+      - "6006:6006"
+    volumes:
+      - ./logs:/logs
+    command: >
+      bash -c "
+        echo 'Waiting for logs to be generated...' &&
+        sleep 60 &&
+        tensorboard --logdir=/logs/tensorboard --host=0.0.0.0 --port=6006
+      "
+    depends_on:
+      - clinicalbert-benchmark
+    networks:
+      - mlops-net
+
+  results-server:
+    image: python:3.10-slim
+    container_name: clinicalbert-results-server
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./results:/app/results
+    working_dir: /app/results
+    command: >
+      bash -c "
+        echo 'Starting results server...' &&
+        python3 -m http.server 8000
+      "
+    depends_on:
+      - clinicalbert-benchmark
+    networks:
+      - mlops-net
+
+networks:
+  mlops-net:
+    driver: bridge

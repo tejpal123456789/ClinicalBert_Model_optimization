@@ -1,0 +1,17 @@
+ClinicalBERT Benchmark Summary
+==================================================
+
+Model: clinicalbert_base
+Batch Size: 1
+Sequence Length: 128
+Device: cpu
+CPU Usage: 26.3%
+Memory Usage: 85.7%
+------------------------------
+Model: clinicalbert_base
+Batch Size: 2
+Sequence Length: 128
+Device: cpu
+CPU Usage: 18.5%
+Memory Usage: 78.9%
+------------------------------

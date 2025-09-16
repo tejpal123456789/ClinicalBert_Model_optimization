@@ -1,0 +1,3 @@
+model_variant,batch_size,sequence_length,device,optimization_technique,total_cpu_time_us,total_cuda_time_us,avg_cpu_time_us,avg_cuda_time_us,num_iterations,cpu_usage_percent,memory_usage_percent,memory_available_gb,memory_used_gb
+clinicalbert_base,1,128,cpu,baseline,620.5231239999999,0.0,62.0523124,0.0,10,26.3,85.7,2.5786590576171875,6.58441162109375
+clinicalbert_base,2,128,cpu,baseline,587.8744950000001,0.0,58.78744950000001,0.0,10,18.5,78.9,3.79144287109375,6.1855621337890625

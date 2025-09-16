@@ -1,0 +1,30 @@
+# requirements.txt (Updated for ClinicalBERT)
+torch>=2.0.0
+torchvision>=0.15.0
+tensorboard>=2.14.0
+transformers>=4.35.0
+tokenizers>=0.14.0
+datasets>=2.14.0
+accelerate>=0.24.0
+numpy>=1.24.0
+psutil>=5.9.0
+GPUtil>=1.4.0
+pynvml>=11.5.0
+pandas>=2.0.0
+scipy>=1.11.0
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+tqdm>=4.65.0
+pydantic>=2.0.0
+typer>=0.9.0
+rich>=13.0.0
+# NLP specific packages
+nltk>=3.8.1
+spacy>=3.7.0
+evaluate>=0.4.0
+# Optional ONNX support
+onnx>=1.15.0
+onnxruntime>=1.16.0
+# Medical text processing
+medspacy>=1.0.0

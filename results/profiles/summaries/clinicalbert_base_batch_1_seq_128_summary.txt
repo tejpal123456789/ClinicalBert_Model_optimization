@@ -1,0 +1,30 @@
+=== CPU Operations Summary ===
+-----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                 Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg       CPU Mem  Self CPU Mem    # of Calls  
+-----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                        ProfilerStep*         0.07%     429.023us       100.00%     620.952ms      62.095ms           8 b           0 b            10  
+                                      model_inference         8.65%      53.682ms        99.93%     620.523ms      62.052ms           8 b    -828.82 Mb            10  
+                                         aten::linear         0.51%       3.165ms        70.76%     439.386ms     593.764us     405.03 Mb           0 b           740  
+                                          aten::addmm        64.92%     403.145ms        69.57%     431.999ms     583.782us     405.03 Mb     405.03 Mb           740  
+                                           aten::gelu         8.63%      53.558ms         8.63%      53.558ms     446.320us     180.00 Mb     180.00 Mb           120  
+                   aten::scaled_dot_product_attention         0.10%     593.436us         7.32%      45.454ms     378.780us      45.01 Mb    -714.00 Kb           120  
+    aten::_scaled_dot_product_flash_attention_for_cpu         6.96%      43.244ms         7.22%      44.860ms     373.835us      45.70 Mb     -15.13 Mb           120  
+                                          aten::copy_         4.49%      27.860ms         4.49%      27.860ms      37.648us           0 b           0 b           740  
+                                     aten::layer_norm         0.10%     649.490us         2.49%      15.487ms      61.946us      93.76 Mb    -244.00 Kb           250  
+                              aten::native_layer_norm         2.24%      13.933ms         2.39%      14.837ms      59.348us      93.99 Mb       1.53 Mb           250  
+                                            aten::add         1.43%       8.910ms         1.43%       8.910ms      35.639us      93.75 Mb      93.75 Mb           250  
+                                           aten::view         0.41%       2.545ms         0.41%       2.545ms       1.026us           0 b           0 b          2480  
+                                      aten::transpose         0.32%       2.001ms         0.41%       2.539ms       1.607us           0 b           0 b          1580  
+                                              aten::t         0.12%     759.829us         0.33%       2.030ms       2.743us           0 b           0 b           740  
+                                      aten::embedding         0.02%     106.872us         0.23%       1.407ms      46.895us      11.25 Mb           0 b            30  
+                                        aten::reshape         0.08%     521.389us         0.22%       1.357ms       1.560us           0 b           0 b           870  
+                                   aten::index_select         0.18%       1.146ms         0.20%       1.260ms      42.004us      11.25 Mb      11.25 Mb            30  
+                                     aten::as_strided         0.16%     991.380us         0.16%     991.380us       0.355us           0 b           0 b          2790  
+                                          aten::empty         0.16%     963.768us         0.16%     963.768us       0.845us     108.30 Mb     108.30 Mb          1140  
+                                        aten::permute         0.12%     721.667us         0.15%     921.500us       2.560us           0 b           0 b           360  
+-----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 620.952ms
+
+
+=== Memory Usage ===
+Memory events found and analyzed.
